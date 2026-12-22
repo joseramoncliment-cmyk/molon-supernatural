@@ -122,5 +122,87 @@ export function SigilArt({ id, className = "w-10 h-10" }: SigilArtProps) {
           <circle cx="50" cy="50" r="10" />
         </svg>
       );
+    case "sigilo-enoquiano":
+      return (
+        <svg
+          viewBox="0 0 100 100"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-label="Runa Enoquiana"
+        >
+          <path d="M26 20 L74 20 L50 50 L74 80 L26 80" />
+          <line x1="50" y1="12" x2="50" y2="88" />
+          <circle cx="26" cy="20" r="4" fill="currentColor" />
+          <circle cx="74" cy="20" r="4" fill="currentColor" />
+          <circle cx="26" cy="80" r="4" fill="currentColor" />
+          <circle cx="74" cy="80" r="4" fill="currentColor" />
+        </svg>
+      );
+    case "circulo-sal":
+      return (
+        <svg
+          viewBox="0 0 100 100"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-label="Círculo de Sal"
+        >
+          <circle cx="50" cy="50" r="39" strokeDasharray="3 7" strokeWidth="5" />
+          <circle cx="50" cy="50" r="31" strokeWidth="2.2" opacity="0.7" />
+          <circle cx="50" cy="50" r="4" fill="currentColor" />
+          <circle cx="33" cy="37" r="1.8" fill="currentColor" />
+          <circle cx="67" cy="39" r="1.8" fill="currentColor" />
+          <circle cx="40" cy="67" r="1.8" fill="currentColor" />
+          <circle cx="64" cy="64" r="1.8" fill="currentColor" />
+        </svg>
+      );
+    case "puerta-infierno":
+      return (
+        <svg
+          viewBox="0 0 100 100"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-label="Trampa Ferroviaria de Colt"
+        >
+          <polygon points="50,12 88,50 50,88 12,50" strokeWidth="3.5" />
+          <line x1="20" y1="20" x2="80" y2="80" strokeDasharray="5 5" />
+          <line x1="80" y1="20" x2="20" y2="80" strokeDasharray="5 5" />
+          <circle cx="50" cy="12" r="5" fill="currentColor" />
+          <circle cx="88" cy="50" r="5" fill="currentColor" />
+          <circle cx="50" cy="88" r="5" fill="currentColor" />
+          <circle cx="12" cy="50" r="5" fill="currentColor" />
+          <rect x="42" y="42" width="16" height="16" />
+        </svg>
+      );
+    case "marca-tulpa":
+      return (
+        <svg
+          viewBox="0 0 100 100"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-label="Sigilo del Tulpa"
+        >
+          <circle cx="50" cy="50" r="36" strokeDasharray="10 4" />
+          <path d="M50 18 L50 82" />
+          <path d="M22 36 Q50 58 78 36" />
+          <path d="M28 66 Q50 44 72 66" />
+          <circle cx="50" cy="24" r="4" fill="currentColor" />
+        </svg>
+      );
   }
 }

@@ -10,6 +10,8 @@ export const DEFAULT_PROFILE: HunterProfile = {
   bestTriviaScore: 0,
   dealsWon: 0,
   dealsLost: 0,
+  parejasWon: 0,
+  bestGrimorioScore: 0,
 };
 
 export const HUNTER_RANKS: HunterRank[] = [
@@ -62,6 +64,9 @@ export function loadHunterProfile(): HunterProfile {
       bestTriviaScore: typeof parsed.bestTriviaScore === "number" ? parsed.bestTriviaScore : 0,
       dealsWon: typeof parsed.dealsWon === "number" ? parsed.dealsWon : 0,
       dealsLost: typeof parsed.dealsLost === "number" ? parsed.dealsLost : 0,
+      parejasWon: typeof parsed.parejasWon === "number" ? parsed.parejasWon : 0,
+      bestGrimorioScore:
+        typeof parsed.bestGrimorioScore === "number" ? parsed.bestGrimorioScore : 0,
     };
   } catch {
     return { ...DEFAULT_PROFILE };

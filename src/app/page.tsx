@@ -7,7 +7,6 @@ import {
   Disc3,
   Flame,
   Layers,
-  Lock,
   Sparkles,
 } from "lucide-react";
 import { HunterProfileCard } from "@/components/HunterProfileCard";
@@ -28,7 +27,7 @@ export default function HomePage() {
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#A88952]/40 bg-[#171412]/80 text-xs font-typewriter text-[#E8DCC4] tracking-wider uppercase">
             <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
-            El camino hasta aquí · Edición PoC 1
+            El camino hasta aquí · Edición PoC 2
           </div>
 
           <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-wide text-[#F3ECE1] leading-tight">
@@ -126,11 +125,11 @@ export default function HomePage() {
               Cartel de Juegos v1
             </h2>
             <p className="text-xs sm:text-sm text-[#E8DCC4]/65 font-typewriter">
-              Expedientes abiertos y próximas cazas del Búnker
+              Todos los expedientes del Búnker abiertos y jugables
             </p>
           </div>
-          <span className="text-xs px-2.5 py-1 rounded bg-[#221D19] border border-[#A88952]/30 text-amber-400 font-typewriter">
-            3 jugables · 2 en PoC 2
+          <span className="text-xs px-2.5 py-1 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-typewriter">
+            5 jugables · Cartel v1 completo
           </span>
         </div>
 
@@ -209,68 +208,84 @@ export default function HomePage() {
           </Link>
 
           {/* Game 3: Parejas del Bestiario (PoC 2) */}
-          <div className="ward-card journal-card rounded-xl p-6 flex flex-col justify-between gap-5 opacity-85">
-            <div className="pointer-events-none absolute -right-6 -bottom-6 text-[#A88952]/[0.06]">
+          <Link
+            href="/juegos/parejas"
+            className="ward-card journal-card group rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-amber-500/70 hover:-translate-y-0.5"
+          >
+            <div className="pointer-events-none absolute -right-6 -bottom-6 text-[#A88952]/[0.08] group-hover:text-amber-500/[0.14] transition-colors">
               <SigilArt id="sello-salomon" className="w-36 h-36" />
             </div>
             <div className="relative space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-lg bg-[#A88952]/15 border border-[#A88952]/35 flex items-center justify-center text-[#A88952]">
+                <div className="w-11 h-11 rounded-lg bg-amber-600/15 border border-amber-500/40 flex items-center justify-center text-amber-400">
                   <Layers className="w-5 h-5" />
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-typewriter uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0D0C0B] text-[#E8DCC4]/60 border border-[#A88952]/25">
-                  <Lock className="w-3 h-3" /> Próximamente · PoC 2
+                <span className="text-[11px] font-typewriter uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
+                  Jugable · PoC 2
                 </span>
               </div>
-              <h3 className="font-display text-xl font-bold text-[#F3ECE1]">
+              <h3 className="font-display text-xl font-bold text-[#F3ECE1] group-hover:text-amber-400 transition-colors">
                 Parejas del Bestiario
               </h3>
-              <p className="text-sm text-[#E8DCC4]/65 leading-relaxed">
+              <p className="text-sm text-[#E8DCC4]/75 leading-relaxed">
                 Memory lógico de asociación: empareja cada{" "}
-                <em className="text-[#E8DCC4]/85">Criatura ↔ Debilidad</em>,{" "}
-                <em className="text-[#E8DCC4]/85">Personaje ↔ Reliquia</em> o{" "}
-                <em className="text-[#E8DCC4]/85">Símbolo ↔ Efecto</em> antes de
-                quedarte sin turnos.
+                <em className="text-[#E8DCC4]">Criatura ↔ Debilidad</em>,{" "}
+                <em className="text-[#E8DCC4]">Personaje ↔ Reliquia</em> o{" "}
+                <em className="text-[#E8DCC4]">Sigilo ↔ Protección</em> en un
+                tablero de 12 cartas.
               </p>
             </div>
-            <div className="relative text-xs font-typewriter text-[#A88952]/70 pt-3 border-t border-[#A88952]/15">
-              En diseño · Usa la misma base de datos del Bestiario
+            <div className="relative flex items-center justify-between text-xs pt-3 border-t border-[#A88952]/15">
+              <span className="font-typewriter text-[#A88952]">
+                3 mazos · 18 parejas lógicas
+              </span>
+              <span className="inline-flex items-center gap-1 text-amber-400 font-semibold group-hover:translate-x-1 transition-transform">
+                Jugar <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             </div>
-          </div>
+          </Link>
 
           {/* Game 4: El Grimorio (PoC 2) */}
-          <div className="ward-card journal-card rounded-xl p-6 flex flex-col justify-between gap-5 opacity-85">
-            <div className="pointer-events-none absolute -right-6 -bottom-6 text-[#38BDF8]/[0.06]">
+          <Link
+            href="/juegos/grimorio"
+            className="ward-card journal-card group rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-[#38BDF8]/70 hover:-translate-y-0.5"
+          >
+            <div className="pointer-events-none absolute -right-6 -bottom-6 text-[#38BDF8]/[0.08] group-hover:text-[#38BDF8]/[0.14] transition-colors">
               <SigilArt id="destierro-angelical" className="w-36 h-36" />
             </div>
             <div className="relative space-y-3">
               <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-lg bg-[#A88952]/15 border border-[#A88952]/35 flex items-center justify-center text-[#A88952]">
+                <div className="w-11 h-11 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/40 flex items-center justify-center text-[#38BDF8]">
                   <BookOpen className="w-5 h-5" />
                 </div>
-                <span className="inline-flex items-center gap-1 text-[11px] font-typewriter uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0D0C0B] text-[#E8DCC4]/60 border border-[#A88952]/25">
-                  <Lock className="w-3 h-3" /> Próximamente · PoC 2
+                <span className="text-[11px] font-typewriter uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
+                  Jugable · PoC 2
                 </span>
               </div>
-              <h3 className="font-display text-xl font-bold text-[#F3ECE1]">
+              <h3 className="font-display text-xl font-bold text-[#F3ECE1] group-hover:text-[#38BDF8] transition-colors">
                 El Grimorio (Identifica la Pista)
               </h3>
-              <p className="text-sm text-[#E8DCC4]/65 leading-relaxed">
-                Reconoce sigilos, trampas y bocetos estilo Diario de John con
-                pistas progresivas. Aquí un adelanto de nuestros SVG originales:
+              <p className="text-sm text-[#E8DCC4]/75 leading-relaxed">
+                Descifra sigilos y trampas con enfoque progresivo y pistas del
+                Diario de John. Diez símbolos SVG originales por descubrir:
               </p>
-              <div className="flex items-center gap-4 pt-1 text-[#A88952]">
-                <SigilArt id="anti-posesion" className="w-9 h-9" />
-                <SigilArt id="trampa-diablo" className="w-9 h-9 text-red-400/80" />
-                <SigilArt id="hombres-de-letras" className="w-9 h-9 text-amber-400/80" />
-                <SigilArt id="marca-de-cain" className="w-9 h-9 text-red-500/80" />
-                <SigilArt id="destierro-angelical" className="w-9 h-9 text-[#38BDF8]/80" />
+              <div className="flex items-center gap-3.5 pt-1 text-[#A88952]">
+                <SigilArt id="anti-posesion" className="w-8 h-8" />
+                <SigilArt id="trampa-diablo" className="w-8 h-8 text-red-400/85" />
+                <SigilArt id="sigilo-enoquiano" className="w-8 h-8 text-[#38BDF8]/85" />
+                <SigilArt id="marca-de-cain" className="w-8 h-8 text-red-500/85" />
+                <SigilArt id="puerta-infierno" className="w-8 h-8 text-amber-400/85" />
               </div>
             </div>
-            <div className="relative text-xs font-typewriter text-[#A88952]/70 pt-3 border-t border-[#A88952]/15">
-              Arte SVG 100% original · Libre de copyright
+            <div className="relative flex items-center justify-between text-xs pt-3 border-t border-[#A88952]/15">
+              <span className="font-typewriter text-[#A88952]">
+                10 sigilos SVG · 3 niveles de pista
+              </span>
+              <span className="inline-flex items-center gap-1 text-[#38BDF8] font-semibold group-hover:translate-x-1 transition-transform">
+                Jugar <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             </div>
-          </div>
+          </Link>
         </div>
       </section>
 
@@ -278,19 +293,22 @@ export default function HomePage() {
       <section className="journal-card rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="text-center space-y-1">
           <p className="text-[11px] font-typewriter uppercase tracking-[0.25em] text-[#A88952]">
-            Sal y Símbolos Sagrados
+            Sal y Símbolos Sagrados · 10 Sigilos
           </p>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F3ECE1]">
             Círculo de Protección del Búnker
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {SIGILS.map((sigil) => {
             const colorClass =
-              sigil.id === "trampa-diablo" || sigil.id === "marca-de-cain"
+              sigil.id === "trampa-diablo" ||
+              sigil.id === "marca-de-cain" ||
+              sigil.id === "puerta-infierno"
                 ? "text-red-400"
-                : sigil.id === "destierro-angelical"
+                : sigil.id === "destierro-angelical" ||
+                    sigil.id === "sigilo-enoquiano"
                   ? "text-[#38BDF8]"
                   : "text-amber-400";
             return (

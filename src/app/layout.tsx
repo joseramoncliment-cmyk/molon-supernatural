@@ -53,7 +53,7 @@ export default function RootLayout({
               <SigilArt id="hombres-de-letras" className="w-5 h-5 text-[#A88952]/70 shrink-0 hidden sm:block" />
             </div>
             <p>
-              Molón Supernatural · PoC 1 · Proyecto fan sin fines comerciales
+              Molón Supernatural · PoC 2 · Proyecto fan sin fines comerciales
             </p>
           </div>
         </footer>

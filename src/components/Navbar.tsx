@@ -22,6 +22,8 @@ const NAV_LINKS = [
   { href: "/", label: "Diario" },
   { href: "/juegos/maletero", label: "Maletero" },
   { href: "/juegos/trivial", label: "Trivial" },
+  { href: "/juegos/parejas", label: "Parejas" },
+  { href: "/juegos/grimorio", label: "Grimorio" },
   { href: "/juegos/encrucijada", label: "Encrucijada" },
 ];
 
@@ -68,7 +70,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                className={`px-2.5 py-1.5 rounded-md text-sm font-medium transition-colors ${
                   active
                     ? "bg-[#221D19] text-amber-400 border border-[#A88952]/40"
                     : "text-[#E8DCC4]/75 hover:text-[#F3ECE1] hover:bg-[#171412]"
@@ -108,7 +110,7 @@ export function Navbar() {
         </div>
       </div>
 
-      <nav className="md:hidden flex items-center justify-around border-t border-[#A88952]/15 px-2 py-1.5 bg-[#171412]/90">
+      <nav className="md:hidden flex flex-wrap items-center justify-center gap-1 border-t border-[#A88952]/15 px-2 py-1.5 bg-[#171412]/90">
         {NAV_LINKS.map((link) => {
           const active =
             link.href === "/"
@@ -118,7 +120,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`px-2.5 py-1 rounded text-xs font-medium ${
+              className={`px-2 py-1 rounded text-[11px] font-medium ${
                 active ? "text-amber-400 bg-[#221D19]" : "text-[#E8DCC4]/70"
               }`}
             >

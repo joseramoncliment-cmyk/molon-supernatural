@@ -54,12 +54,29 @@ export type SigilId =
   | "hombres-de-letras"
   | "marca-de-cain"
   | "destierro-angelical"
-  | "sello-salomon";
+  | "sello-salomon"
+  | "sigilo-enoquiano"
+  | "circulo-sal"
+  | "puerta-infierno"
+  | "marca-tulpa";
 
 export interface Sigil {
   id: SigilId;
   name: string;
   purpose: string;
+  loreNote: string;
+}
+
+export type PairDeckId = "bestiario" | "personajes" | "sigilos";
+
+export interface LogicalPair {
+  id: string;
+  deck: PairDeckId;
+  leftLabel: string;
+  leftTag: string;
+  rightLabel: string;
+  rightTag: string;
+  sigilId?: SigilId;
   loreNote: string;
 }
 
@@ -70,6 +87,8 @@ export interface HunterProfile {
   bestTriviaScore: number;
   dealsWon: number;
   dealsLost: number;
+  parejasWon: number;
+  bestGrimorioScore: number;
 }
 
 export interface HunterRank {
