@@ -18,7 +18,7 @@ type CategoryFilter = "todas" | TriviaCategory;
 type Phase = "setup" | "playing" | "summary";
 
 const BOBBY_QUOTES = [
-  "¡Idjit! Te quito dos opciones para que no metas la pata.",
+  "¡Cazurro! Te quito dos opciones para que no metas la pata.",
   "He mirado en los libros de Sioux Falls: descarta esas dos.",
   "Menos mal que siempre te saco las castañas del fuego.",
 ];

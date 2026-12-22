@@ -91,7 +91,7 @@ export default function EncrucijadaPage() {
           Pacto en la <span className="text-red-500">Encrucijada</span>
         </h1>
         <p className="font-typewriter text-sm text-[#E8DCC4]/75">
-          &ldquo;Hello, boys.&rdquo; — Doble o nada contra el Rey del Infierno
+          &ldquo;Hola, muchachos.&rdquo; — Doble o nada contra el Rey del Infierno
         </p>
       </header>
 
@@ -156,8 +156,8 @@ export default function EncrucijadaPage() {
                     onClick={() => startDeal(profile.points, false)}
                     className="rounded-xl p-4 border border-amber-500/50 bg-[#991B1B]/80 hover:bg-red-700 cursor-pointer transition-all text-center"
                   >
-                    <div className="font-display text-xl font-bold text-[#F3ECE1]">
-                      All-in
+                    <div className="font-display text-lg font-bold text-[#F3ECE1]">
+                      Todo o nada
                     </div>
                     <div className="text-[11px] font-typewriter text-amber-200">
                       {profile.points} pts

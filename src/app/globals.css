@@ -84,3 +84,120 @@ body {
 .animate-emf-error {
   animation: emf-flash 0.45s ease-in-out;
 }
+
+.ward-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.ward-card::before,
+.ward-card::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(217, 119, 6, 0.45);
+  transition: border-color 0.25s ease;
+}
+
+.ward-card::before {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.ward-card::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.ward-card:hover {
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.6),
+    0 0 26px rgba(217, 119, 6, 0.16),
+    inset 0 0 18px rgba(153, 27, 27, 0.08);
+}
+
+.ward-card:hover::before,
+.ward-card:hover::after {
+  border-color: rgba(245, 158, 11, 0.85);
+}
+
+@keyframes road-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 120;
+  }
+}
+
+.animate-road-dash {
+  animation: road-dash 1.35s linear infinite;
+}
+
+@keyframes sigil-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 4px rgba(217, 119, 6, 0.25));
+  }
+  50% {
+    opacity: 0.92;
+    filter: drop-shadow(0 0 14px rgba(217, 119, 6, 0.65));
+  }
+}
+
+.animate-sigil-pulse {
+  animation: sigil-pulse 3.4s ease-in-out infinite;
+}
+
+@keyframes intro-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-intro-fade-up {
+  animation: intro-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 0.95s ease-in-out infinite;
+}
+
+@keyframes impala-cruise {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+.animate-impala-cruise {
+  animation: impala-cruise 2.4s ease-in-out infinite;
+}
+

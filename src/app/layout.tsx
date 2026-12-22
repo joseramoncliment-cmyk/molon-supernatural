@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cinzel, Inter, Special_Elite } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
+import { SigilArt } from "@/components/SigilArt";
 import "./globals.css";
 
 const cinzel = Cinzel({
@@ -42,10 +43,14 @@ export default function RootLayout({
           {children}
         </main>
         <footer className="border-t border-[#A88952]/20 bg-[#171412]/80 mt-12">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#E8DCC4]/60">
-            <p className="font-typewriter tracking-wide">
-              &ldquo;Saving people, hunting things, the family business.&rdquo;
-            </p>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#E8DCC4]/65">
+            <div className="flex items-center gap-2.5">
+              <SigilArt id="anti-posesion" className="w-5 h-5 text-[#A88952]/70 shrink-0" />
+              <p className="font-typewriter tracking-wide">
+                &ldquo;Salvar personas, cazar monstruos, el negocio familiar.&rdquo;
+              </p>
+              <SigilArt id="hombres-de-letras" className="w-5 h-5 text-[#A88952]/70 shrink-0 hidden sm:block" />
+            </div>
             <p>
               Molón Supernatural · PoC 1 · Proyecto fan sin fines comerciales
             </p>

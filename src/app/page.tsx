@@ -4,51 +4,110 @@ import {
   BookOpen,
   BrainCircuit,
   Crosshair,
+  Disc3,
   Flame,
   Layers,
   Lock,
   Sparkles,
 } from "lucide-react";
 import { HunterProfileCard } from "@/components/HunterProfileCard";
+import { ImpalaSunsetArt } from "@/components/ImpalaSunsetArt";
+import { ReplayIntroButton } from "@/components/ReplayIntroButton";
+import { RoadSoFarIntro } from "@/components/RoadSoFarIntro";
 import { SigilArt } from "@/components/SigilArt";
+import { SIGILS } from "@/data/sigils";
 
 export default function HomePage() {
   return (
     <div className="space-y-10">
+      <RoadSoFarIntro />
+
       {/* Hero */}
-      <section className="text-center max-w-3xl mx-auto pt-2 sm:pt-6 space-y-5">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#A88952]/40 bg-[#171412]/80 text-xs font-typewriter text-[#E8DCC4] tracking-wider uppercase">
-          <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
-          Diario del Cazador · Edición PoC 1
+      <section className="space-y-6 pt-1 sm:pt-4">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#A88952]/40 bg-[#171412]/80 text-xs font-typewriter text-[#E8DCC4] tracking-wider uppercase">
+            <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
+            El camino hasta aquí · Edición PoC 1
+          </div>
+
+          <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-wide text-[#F3ECE1] leading-tight">
+            Molón <span className="text-amber-500">Supernatural</span>
+          </h1>
+
+          <p className="font-typewriter text-base sm:text-lg text-amber-300/95 max-w-xl mx-auto">
+            «Salvar personas, cazar monstruos, el negocio familiar.»
+          </p>
         </div>
 
-        <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-wide text-[#F3ECE1] leading-tight">
-          Molón <span className="text-amber-500">Supernatural</span>
-        </h1>
+        {/* Framed Impala '67 Sunset Centerpiece */}
+        <div className="ward-card journal-card rounded-2xl p-2 sm:p-3 border-[#A88952]/45 shadow-[0_18px_50px_rgba(0,0,0,0.65)]">
+          <div className="relative rounded-xl overflow-hidden border border-[#A88952]/30">
+            <ImpalaSunsetArt />
 
-        <p className="font-typewriter text-base sm:text-lg text-[#E8DCC4]/85 max-w-xl mx-auto">
-          &ldquo;Saving people, hunting things, the family business.&rdquo;
-        </p>
-        <p className="text-sm sm:text-base text-[#E8DCC4]/70 max-w-2xl mx-auto">
-          Reúne tus mejores armas, afina el medidor EMF y demuestra cuánto sabes
-          de Sam, Dean, Castiel, Crowley y los 327 episodios en carretera.
-        </p>
+            {/* Subtle Protective Corner Sigils */}
+            <div className="pointer-events-none absolute top-3 left-3 text-amber-300/55 animate-sigil-pulse">
+              <SigilArt id="anti-posesion" className="w-7 h-7 sm:w-9 sm:h-9" />
+            </div>
+            <div className="pointer-events-none absolute top-3 right-3 text-amber-300/55 animate-sigil-pulse">
+              <SigilArt id="hombres-de-letras" className="w-7 h-7 sm:w-9 sm:h-9" />
+            </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link
-            href="/juegos/maletero"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D97706] hover:bg-amber-500 text-[#0D0C0B] font-bold text-sm transition-colors shadow-lg shadow-amber-900/30"
-          >
-            <Crosshair className="w-4 h-4" />
-            Abrir el Maletero
-          </Link>
-          <Link
-            href="/juegos/trivial"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#221D19] hover:bg-[#2c2520] text-[#F3ECE1] border border-[#A88952]/45 font-semibold text-sm transition-colors"
-          >
-            <BrainCircuit className="w-4 h-4 text-[#38BDF8]" />
-            Trivial del Cazador
-          </Link>
+            {/* Bottom overlay caption */}
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#090807]/95 via-[#090807]/55 to-transparent px-4 py-3 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <p className="font-typewriter text-[11px] sm:text-xs text-[#E8DCC4]/90 tracking-widest uppercase">
+                Chevrolet Impala &apos;67 · Matrícula KAZ 2Y5 · Rumbo al atardecer
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  href="/juegos/maletero"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#D97706] hover:bg-amber-500 text-[#0D0C0B] font-bold text-xs sm:text-sm transition-colors shadow-lg shadow-amber-900/40"
+                >
+                  <Crosshair className="w-4 h-4" />
+                  Abrir el Maletero
+                </Link>
+                <Link
+                  href="/juegos/trivial"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#221D19]/95 hover:bg-[#2c2520] text-[#F3ECE1] border border-[#A88952]/45 font-semibold text-xs sm:text-sm transition-colors"
+                >
+                  <BrainCircuit className="w-4 h-4 text-[#38BDF8]" />
+                  Trivial del Cazador
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Carry On Classic Rock Cassette Strip */}
+        <div className="journal-card rounded-xl px-4 py-3 sm:px-6 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-[#A88952]/35">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-full bg-amber-600/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+              <Disc3 className="w-5 h-5 animate-spin [animation-duration:9s]" />
+            </div>
+            <div className="flex items-end gap-0.5 h-5 shrink-0" aria-hidden="true">
+              <span className="w-1 h-full bg-amber-400 rounded-sm animate-eq-bar" />
+              <span
+                className="w-1 h-full bg-amber-500 rounded-sm animate-eq-bar"
+                style={{ animationDelay: "180ms" }}
+              />
+              <span
+                className="w-1 h-full bg-red-500 rounded-sm animate-eq-bar"
+                style={{ animationDelay: "360ms" }}
+              />
+              <span
+                className="w-1 h-full bg-amber-400 rounded-sm animate-eq-bar"
+                style={{ animationDelay: "520ms" }}
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="font-display text-xs sm:text-sm font-bold tracking-wider text-amber-400 truncate">
+                ♪ CARRY ON, WAYWARD SON — Kansas
+              </p>
+              <p className="font-typewriter text-[11px] text-[#E8DCC4]/75 truncate">
+                «Sigue adelante, hijo descarriado» · Cinta favorita del Impala
+              </p>
+            </div>
+          </div>
+          <ReplayIntroButton />
         </div>
       </section>
 
@@ -75,9 +134,12 @@ export default function HomePage() {
           {/* Game 1: Maletero Winchester */}
           <Link
             href="/juegos/maletero"
-            className="journal-card group rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-amber-500/60 transition-all hover:-translate-y-0.5"
+            className="ward-card journal-card group rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-amber-500/70 hover:-translate-y-0.5"
           >
-            <div className="space-y-3">
+            <div className="pointer-events-none absolute -right-6 -bottom-6 text-amber-500/[0.06] group-hover:text-amber-500/[0.12] transition-colors">
+              <SigilArt id="anti-posesion" className="w-36 h-36" />
+            </div>
+            <div className="relative space-y-3">
               <div className="flex items-center justify-between">
                 <div className="w-11 h-11 rounded-lg bg-amber-600/15 border border-amber-500/40 flex items-center justify-center text-amber-400">
                   <Crosshair className="w-5 h-5" />
@@ -95,7 +157,7 @@ export default function HomePage() {
                 <em className="text-[#E8DCC4]">Baby</em> antes de que ataque.
               </p>
             </div>
-            <div className="flex items-center justify-between text-xs pt-3 border-t border-[#A88952]/15">
+            <div className="relative flex items-center justify-between text-xs pt-3 border-t border-[#A88952]/15">
               <span className="font-typewriter text-[#A88952]">
                 3 vidas · Contrarreloj · 14 criaturas
               </span>
@@ -108,9 +170,12 @@ export default function HomePage() {
           {/* Game 2: Trivial del Cazador */}
           <Link
             href="/juegos/trivial"
-            className="journal-card group rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-[#38BDF8]/60 transition-all hover:-translate-y-0.5"
+            className="ward-card journal-card group rounded-xl p-6 flex flex-col justify-between gap-5 hover:border-[#38BDF8]/70 hover:-translate-y-0.5"
           >
-            <div className="space-y-3">
+            <div className="pointer-events-none absolute -right-6 -bottom-6 text-[#38BDF8]/[0.06] group-hover:text-[#38BDF8]/[0.12] transition-colors">
+              <SigilArt id="hombres-de-letras" className="w-36 h-36" />
+            </div>
+            <div className="relative space-y-3">
               <div className="flex items-center justify-between">
                 <div className="w-11 h-11 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/40 flex items-center justify-center text-[#38BDF8]">
                   <BrainCircuit className="w-5 h-5" />
@@ -129,7 +194,7 @@ export default function HomePage() {
                 y <strong className="text-[#E8DCC4]">Pista de Castiel</strong>.
               </p>
             </div>
-            <div className="flex items-center justify-between text-xs pt-3 border-t border-[#A88952]/15">
+            <div className="relative flex items-center justify-between text-xs pt-3 border-t border-[#A88952]/15">
               <span className="font-typewriter text-[#A88952]">
                 25 preguntas · 5 categorías
               </span>
@@ -140,8 +205,11 @@ export default function HomePage() {
           </Link>
 
           {/* Game 3: Parejas del Bestiario (PoC 2) */}
-          <div className="journal-card rounded-xl p-6 flex flex-col justify-between gap-5 opacity-80">
-            <div className="space-y-3">
+          <div className="ward-card journal-card rounded-xl p-6 flex flex-col justify-between gap-5 opacity-85">
+            <div className="pointer-events-none absolute -right-6 -bottom-6 text-[#A88952]/[0.06]">
+              <SigilArt id="sello-salomon" className="w-36 h-36" />
+            </div>
+            <div className="relative space-y-3">
               <div className="flex items-center justify-between">
                 <div className="w-11 h-11 rounded-lg bg-[#A88952]/15 border border-[#A88952]/35 flex items-center justify-center text-[#A88952]">
                   <Layers className="w-5 h-5" />
@@ -161,14 +229,17 @@ export default function HomePage() {
                 quedarte sin turnos.
               </p>
             </div>
-            <div className="text-xs font-typewriter text-[#A88952]/70 pt-3 border-t border-[#A88952]/15">
+            <div className="relative text-xs font-typewriter text-[#A88952]/70 pt-3 border-t border-[#A88952]/15">
               En diseño · Usa la misma base de datos del Bestiario
             </div>
           </div>
 
           {/* Game 4: El Grimorio (PoC 2) */}
-          <div className="journal-card rounded-xl p-6 flex flex-col justify-between gap-5 opacity-80">
-            <div className="space-y-3">
+          <div className="ward-card journal-card rounded-xl p-6 flex flex-col justify-between gap-5 opacity-85">
+            <div className="pointer-events-none absolute -right-6 -bottom-6 text-[#38BDF8]/[0.06]">
+              <SigilArt id="destierro-angelical" className="w-36 h-36" />
+            </div>
+            <div className="relative space-y-3">
               <div className="flex items-center justify-between">
                 <div className="w-11 h-11 rounded-lg bg-[#A88952]/15 border border-[#A88952]/35 flex items-center justify-center text-[#A88952]">
                   <BookOpen className="w-5 h-5" />
@@ -192,16 +263,56 @@ export default function HomePage() {
                 <SigilArt id="destierro-angelical" className="w-9 h-9 text-[#38BDF8]/80" />
               </div>
             </div>
-            <div className="text-xs font-typewriter text-[#A88952]/70 pt-3 border-t border-[#A88952]/15">
+            <div className="relative text-xs font-typewriter text-[#A88952]/70 pt-3 border-t border-[#A88952]/15">
               Arte SVG 100% original · Libre de copyright
             </div>
           </div>
         </div>
       </section>
 
+      {/* Círculo de Protección del Búnker */}
+      <section className="journal-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div className="text-center space-y-1">
+          <p className="text-[11px] font-typewriter uppercase tracking-[0.25em] text-[#A88952]">
+            Sal y Símbolos Sagrados
+          </p>
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F3ECE1]">
+            Círculo de Protección del Búnker
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {SIGILS.map((sigil) => {
+            const colorClass =
+              sigil.id === "trampa-diablo" || sigil.id === "marca-de-cain"
+                ? "text-red-400"
+                : sigil.id === "destierro-angelical"
+                  ? "text-[#38BDF8]"
+                  : "text-amber-400";
+            return (
+              <div
+                key={sigil.id}
+                title={sigil.purpose}
+                className="rounded-xl bg-[#0D0C0B]/70 border border-[#A88952]/25 hover:border-amber-500/60 p-3.5 text-center space-y-2 transition-colors group"
+              >
+                <div className={`mx-auto w-11 h-11 ${colorClass} group-hover:scale-110 transition-transform animate-sigil-pulse`}>
+                  <SigilArt id={sigil.id} className="w-11 h-11" />
+                </div>
+                <p className="font-display text-xs font-bold text-[#F3ECE1] leading-tight">
+                  {sigil.name}
+                </p>
+                <p className="text-[10px] font-typewriter text-[#E8DCC4]/60 leading-snug line-clamp-2">
+                  {sigil.purpose}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Banner: Pacto en la Encrucijada */}
-      <section className="relative overflow-hidden rounded-2xl border border-red-800/60 bg-gradient-to-br from-[#2a0c0c] via-[#1a0d0b] to-[#171412] p-6 sm:p-8 shadow-2xl">
-        <div className="absolute -right-8 -top-8 opacity-10 text-red-500 pointer-events-none">
+      <section className="ward-card relative overflow-hidden rounded-2xl border border-red-800/60 bg-gradient-to-br from-[#2a0c0c] via-[#1a0d0b] to-[#171412] p-6 sm:p-8 shadow-2xl">
+        <div className="absolute -right-8 -top-8 opacity-15 text-red-500 pointer-events-none animate-sigil-pulse">
           <SigilArt id="trampa-diablo" className="w-48 h-48" />
         </div>
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -214,7 +325,7 @@ export default function HomePage() {
               Pacto en la Encrucijada
             </h2>
             <p className="text-sm sm:text-base text-[#E8DCC4]/80 font-typewriter">
-              &ldquo;Hello, boys.&rdquo; — Crowley te espera a medianoche.
+              &ldquo;Hola, muchachos.&rdquo; — Crowley te espera a medianoche.
               Apuesta tus puntos de caza a una pregunta de nivel{" "}
               <span className="text-red-400 font-bold">INFERNAL</span>: si
               aciertas, doblas la apuesta. Si fallas, te quedas sin ella.

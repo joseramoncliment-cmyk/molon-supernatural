@@ -67,7 +67,7 @@ export const BESTIARY: Creature[] = [
   },
   {
     id: "cambiante",
-    name: "Cambiante (Shapeshifter)",
+    name: "Cambiaformas",
     correctWeaponId: "plata",
     emfLevel: 2,
     clues: ["Piel mudada en alcantarillas", "Reflejo brillante en cámaras", "Cambia de rostro"],
