@@ -3,8 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
-import { Shield } from "lucide-react";
+import { Shield, Volume2, VolumeX } from "lucide-react";
 import { SigilArt } from "@/components/SigilArt";
+import {
+  getSfxEnabledSnapshot,
+  getServerSfxEnabledSnapshot,
+  subscribeSfxEnabled,
+  toggleSfxEnabled,
+} from "@/lib/hunter-audio";
 import {
   getHunterProfileSnapshot,
   getHunterRank,
@@ -25,6 +31,11 @@ export function Navbar() {
     subscribeHunterProfile,
     getHunterProfileSnapshot,
     getServerHunterProfileSnapshot,
+  );
+  const sfxEnabled = useSyncExternalStore(
+    subscribeSfxEnabled,
+    getSfxEnabledSnapshot,
+    getServerSfxEnabledSnapshot,
   );
 
   const rank = getHunterRank(profile.points);
@@ -69,15 +80,31 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#171412] border border-[#A88952]/35 text-xs shrink-0">
-          <Shield className="w-3.5 h-3.5 text-[#D97706]" />
-          <span className="hidden sm:inline text-[#E8DCC4]/80 font-medium">
-            {rank.name}
-          </span>
-          <span className="text-[#A88952] hidden sm:inline">·</span>
-          <span className="font-typewriter font-bold text-amber-400">
-            {profile.points} pts
-          </span>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => toggleSfxEnabled()}
+            title={sfxEnabled ? "Silenciar efectos" : "Activar efectos"}
+            aria-label={sfxEnabled ? "Silenciar efectos de sonido" : "Activar efectos de sonido"}
+            className="w-8 h-8 rounded-full bg-[#171412] border border-[#A88952]/35 hover:border-amber-400 flex items-center justify-center text-[#E8DCC4]/80 hover:text-amber-400 transition-colors cursor-pointer"
+          >
+            {sfxEnabled ? (
+              <Volume2 className="w-3.5 h-3.5 text-amber-400" />
+            ) : (
+              <VolumeX className="w-3.5 h-3.5 text-[#E8DCC4]/45" />
+            )}
+          </button>
+
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#171412] border border-[#A88952]/35 text-xs">
+            <Shield className="w-3.5 h-3.5 text-[#D97706]" />
+            <span className="hidden sm:inline text-[#E8DCC4]/80 font-medium">
+              {rank.name}
+            </span>
+            <span className="text-[#A88952] hidden sm:inline">·</span>
+            <span className="font-typewriter font-bold text-amber-400">
+              {profile.points} pts
+            </span>
+          </div>
         </div>
       </div>
 

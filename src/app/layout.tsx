@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cinzel, Inter, Special_Elite } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
+import { ImpalaRadioDock } from "@/components/ImpalaRadioDock";
 import { SigilArt } from "@/components/SigilArt";
 import "./globals.css";
 
@@ -56,6 +57,7 @@ export default function RootLayout({
             </p>
           </div>
         </footer>
+        <ImpalaRadioDock />
       </body>
     </html>
   );

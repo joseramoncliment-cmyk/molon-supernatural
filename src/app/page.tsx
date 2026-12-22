@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { HunterProfileCard } from "@/components/HunterProfileCard";
 import { ImpalaSunsetArt } from "@/components/ImpalaSunsetArt";
+import { PlayCarryOnButton } from "@/components/PlayCarryOnButton";
 import { ReplayIntroButton } from "@/components/ReplayIntroButton";
 import { RoadSoFarIntro } from "@/components/RoadSoFarIntro";
 import { SigilArt } from "@/components/SigilArt";
@@ -107,7 +108,10 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <ReplayIntroButton />
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <PlayCarryOnButton />
+            <ReplayIntroButton />
+          </div>
         </div>
       </section>
 

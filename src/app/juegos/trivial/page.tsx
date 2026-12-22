@@ -12,6 +12,11 @@ import {
 } from "lucide-react";
 import { CATEGORY_LABELS, TRIVIA_QUESTIONS } from "@/data/trivia";
 import type { TriviaCategory, TriviaQuestion } from "@/data/types";
+import {
+  playEmfBeep,
+  playTriviaCorrect,
+  playTriviaWrong,
+} from "@/lib/hunter-audio";
 import { updateHunterProfile } from "@/lib/hunter-storage";
 
 type CategoryFilter = "todas" | TriviaCategory;
@@ -78,9 +83,12 @@ export default function TrivialPage() {
     if (!currentQuestion || selectedOption !== null) return;
     setSelectedOption(idx);
     if (idx === currentQuestion.correctIndex) {
+      playTriviaCorrect();
       const bonus = currentQuestion.difficulty === "infernal" ? 25 : 15;
       setScore((s) => s + bonus);
       setCorrectCount((c) => c + 1);
+    } else {
+      playTriviaWrong();
     }
   };
 
@@ -93,6 +101,7 @@ export default function TrivialPage() {
     ) {
       return;
     }
+    playEmfBeep(2);
     const wrongIndices = [0, 1, 2, 3].filter(
       (i) => i !== currentQuestion.correctIndex,
     );
@@ -108,6 +117,7 @@ export default function TrivialPage() {
     if (!currentQuestion || castielUsesLeft <= 0 || showCastielHint || selectedOption !== null) {
       return;
     }
+    playEmfBeep(2);
     setShowCastielHint(true);
     setCastielUsesLeft((u) => u - 1);
   };

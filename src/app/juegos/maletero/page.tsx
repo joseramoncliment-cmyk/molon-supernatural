@@ -15,6 +15,12 @@ import {
 import { BESTIARY } from "@/data/bestiary";
 import { WEAPON_MAP, WEAPONS } from "@/data/weapons";
 import type { Creature, Weapon, WeaponId } from "@/data/types";
+import {
+  playCazadoHit,
+  playEmfBeep,
+  playEmfFail,
+  playTrunkOpen,
+} from "@/lib/hunter-audio";
 import { updateHunterProfile } from "@/lib/hunter-storage";
 
 type GamePhase = "start" | "playing" | "feedback" | "gameover";
@@ -102,6 +108,7 @@ export default function MaleteroPage() {
 
       const isCorrect = weaponId === round.creature.correctWeaponId;
       if (isCorrect) {
+        playCazadoHit();
         const nextStreak = streak + 1;
         const multiplier = Math.min(4, 1 + Math.floor((nextStreak - 1) / 3));
         const earned = 10 * multiplier;
@@ -111,6 +118,7 @@ export default function MaleteroPage() {
         setHuntedCount((c) => c + 1);
         setLastOutcome("hit");
       } else {
+        playEmfFail();
         setLives((l) => l - 1);
         setStreak(0);
         setLastOutcome(weaponId === null ? "timeout" : "miss");
@@ -157,6 +165,8 @@ export default function MaleteroPage() {
     setMaxTime(initialTime);
     setTimeLeft(initialTime);
     setPhase("playing");
+    playTrunkOpen();
+    playEmfBeep(nextRound.creature.emfLevel);
   };
 
   const nextRound = () => {
@@ -172,6 +182,7 @@ export default function MaleteroPage() {
     setMaxTime(duration);
     setTimeLeft(duration);
     setPhase("playing");
+    playEmfBeep(created.creature.emfLevel);
   };
 
   const multiplier = Math.min(4, 1 + Math.floor(Math.max(0, streak - 1) / 3));

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ImpalaSunsetArt } from "@/components/ImpalaSunsetArt";
 import { SigilArt } from "@/components/SigilArt";
+import { playRoadRiff } from "@/lib/hunter-audio";
 
 const INTRO_STORAGE_KEY = "molon-supernatural:intro-seen";
 export const REPLAY_INTRO_EVENT = "replay-road-so-far";
@@ -11,7 +12,10 @@ export function RoadSoFarIntro() {
   const [visible, setVisible] = useState(false);
   const autoCloseRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const dismiss = () => {
+  const dismiss = (withRiff = false) => {
+    if (withRiff) {
+      playRoadRiff();
+    }
     if (autoCloseRef.current) {
       clearTimeout(autoCloseRef.current);
       autoCloseRef.current = null;
@@ -128,14 +132,14 @@ export function RoadSoFarIntro() {
         <div className="pt-2 flex items-center justify-center gap-3">
           <button
             type="button"
-            onClick={dismiss}
+            onClick={() => dismiss(true)}
             className="px-6 py-2.5 rounded-lg bg-[#D97706] hover:bg-amber-500 text-[#0D0C0B] font-bold text-sm tracking-wide cursor-pointer transition-colors shadow-lg shadow-amber-900/40"
           >
             Entrar al Búnker
           </button>
           <button
             type="button"
-            onClick={dismiss}
+            onClick={() => dismiss(false)}
             className="px-4 py-2.5 rounded-lg bg-[#171412]/90 hover:bg-[#221D19] text-[#E8DCC4]/80 border border-[#A88952]/35 text-xs font-typewriter cursor-pointer transition-colors"
           >
             Saltar intro →

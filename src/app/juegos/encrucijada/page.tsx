@@ -6,6 +6,7 @@ import { ArrowLeft, Flame, RotateCcw, Skull } from "lucide-react";
 import { SigilArt } from "@/components/SigilArt";
 import { TRIVIA_QUESTIONS } from "@/data/trivia";
 import type { TriviaQuestion } from "@/data/types";
+import { playCrossroadsDeal } from "@/lib/hunter-audio";
 import {
   getHunterProfileSnapshot,
   getServerHunterProfileSnapshot,
@@ -52,6 +53,7 @@ export default function EncrucijadaPage() {
     setSelectedOption(optionIdx);
     const isWin = optionIdx === question.correctIndex;
     setWon(isWin);
+    playCrossroadsDeal(isWin);
 
     updateHunterProfile((prev) => ({
       ...prev,
